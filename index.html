@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry First Christmas ❤️</title>
+  <!-- Load Tailwind CSS for responsive utilities and clean layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Tone.js for gentle synthesized Christmas chimes (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Load Inter font for modern, legible typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Custom CSS for starry background, fairy lights, snow, animations, and games */
+    :root {
+      --red: #e63946;
+      --gold: #f4d35e;
+      --green: #2a9d8f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1f2b48 0%, #0d1220 65%, #070a12 100%);
+      color: #f8f9fa;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Subtle CSS starfield behind the snow */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 35% 12%, rgba(244,211,94,0.8), transparent),
+        radial-gradient(2px 2px at 65% 28%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 82% 18%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 50% 45%, rgba(244,211,94,0.5), transparent),
+        radial-gradient(2px 2px at 22% 65%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.5px 1.5px at 78% 72%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 8% 85%, rgba(244,211,94,0.6), transparent);
+      animation: starPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes starPulse {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    /* Falling snow canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Twinkling fairy lights across the top */
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      z-index: 20;
+      pointer-events: none;
+      border-top: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 3px;
+      animation: twinkle 1.7s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ff595e; box-shadow: 0 0 12px #ff595e, 0 0 22px rgba(255,89,94,0.5); }
+    .bulb:nth-child(4n+2) { background: #ffca3a; box-shadow: 0 0 12px #ffca3a, 0 0 22px rgba(255,202,58,0.5); animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #8ac926; box-shadow: 0 0 12px #8ac926, 0 0 22px rgba(138,201,38,0.5); animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #56cfe1; box-shadow: 0 0 12px #56cfe1, 0 0 22px rgba(86,207,225,0.5); animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Entrance Gatekeeper Overlay */
+    #gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(38, 25, 48, 0.96) 0%, rgba(10, 14, 24, 0.98) 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #gate-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-emoji {
+      display: inline-block;
+      animation: bounce 1.6s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* Confetti animation */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      z-index: 150;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(112vh) rotate(720deg);
+      }
+    }
+
+    /* Main site fade-in */
+    #main-site {
+      position: relative;
+      z-index: 5;
+      display: none;
+    }
+
+    #main-site.visible {
+      display: block;
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glassmorphism card style */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Button polish */
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4d6d, #e63946);
+      box-shadow: 0 6px 22px rgba(230, 57, 70, 0.45);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .btn-yes:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Game: Catch the Gifts Arena */
+    #catch-arena {
+      position: relative;
+      height: 290px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .falling-gift {
+      position: absolute;
+      font-size: 2.1rem;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1;
+      transition: transform 0.1s ease;
+    }
+    .falling-gift:hover {
+      transform: scale(1.22);
+    }
+
+    /* Game: Memory Match Card */
+    .mem-card {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: rgba(230, 57, 70, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .mem-card:hover {
+      transform: scale(1.04);
+    }
+    .mem-card.flipped, .mem-card.matched {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .mem-card.matched {
+      border-color: #2a9d8f;
+      background: rgba(42, 157, 143, 0.32);
+    }
+
+    /* Scrapbook Drag-and-Drop Zone */
+    .dropzone {
+      border: 2px dashed rgba(244, 211, 94, 0.45);
+      background: rgba(255, 255, 255, 0.05);
+      transition: all 0.25s ease;
+    }
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: #f4d35e;
+      background: rgba(244, 211, 94, 0.12);
+      transform: scale(1.01);
+    }
+
+    /* Polaroid 3D Flip Cards */
+    .polaroid-scene {
+      perspective: 1000px;
+      height: 330px;
+      cursor: pointer;
+    }
+    .polaroid-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-scene:nth-child(odd) .polaroid-card {
+      transform: rotate(-1.8deg);
+    }
+    .polaroid-scene:nth-child(even) .polaroid-card {
+      transform: rotate(1.8deg);
+    }
+    .polaroid-scene:hover .polaroid-card {
+      transform: rotate(0deg) translateY(-4px);
+    }
+    .polaroid-scene.flipped .polaroid-card {
+      transform: rotateY(180deg);
+    }
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #fdfbf7;
+      color: #1f2937;
+      padding: 12px 12px 48px;
+      border-radius: 8px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+    .polaroid-photo {
+      flex: 1;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-back {
+      transform: rotateY(180deg);
+      padding: 16px;
+      background: #fff9ee;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Jar shake animation */
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-12deg) scale(1.05); }
+      40% { transform: rotate(12deg) scale(1.05); }
+      60% { transform: rotate(-8deg); }
+      80% { transform: rotate(8deg); }
+    }
+    .jar-shake {
+      animation: jarShake 0.45s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background starfield & snowfall canvas -->
+  <div class="stars"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Twinkling fairy lights bar -->
+  <div class="lights" id="lights"></div>
+
+  <!-- Cozy Music / Chimes Toggle Button (Top Right) -->
+  <button
+    id="music-toggle"
+    class="fixed top-10 right-4 z-50 glass-card rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-amber-200 hover:text-white hover:bg-white/15 transition flex items-center gap-2 cursor-pointer"
+    title="Toggle cozy Christmas chimes"
+  >
+    <span id="music-icon">🔇</span>
+    <span id="music-label" class="hidden sm:inline">Music Off</span>
+  </button>
+
+  <!-- ===== 1. ENTRANCE GATEKEEPER OVERLAY ===== -->
+  <div id="gate-overlay">
+    <div class="glass-card rounded-3xl p-8 sm:p-10 max-w-md w-full text-center relative z-10">
+      <div class="gate-emoji text-6xl mb-4" id="gate-emoji">🎄❤️</div>
+      <h1 id="gate-title" class="text-2xl sm:text-3xl font-extrabold mb-2 text-white">
+        Hey beautiful, quick question...
+      </h1>
+      <p id="gate-text" class="text-slate-300 text-lg mb-7">
+        Do you love me?
+      </p>
+      <div id="gate-buttons" class="flex flex-wrap items-center justify-center gap-4">
+        <button id="gate-yes" class="btn-yes text-white font-bold px-7 py-3 rounded-full cursor-pointer">
+          Yes! 💖
+        </button>
+        <button id="gate-no" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-7 py-3 rounded-full border border-white/25 transition cursor-pointer">
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. MAIN CHRISTMAS WEBSITE ===== -->
+  <main id="main-site" class="max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-16">
+    <!-- Hero & Countdown -->
+    <header class="text-center mb-10">
+      <span id="hero-badge" class="inline-block bg-amber-300/15 text-amber-300 border border-amber-300/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4">
+        First Christmas Together ✨
+      </span>
+      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">
+        Merry Christmas, My Love
+      </h1>
+      <p id="hero-subtitle" class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+        Even though we can't be together in person this Christmas, I built a little corner of the internet just for you.
+      </p>
+
+      <!-- Live Countdown Grid -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto mt-8">
+        <div class="glass-card rounded-2xl p-3 sm:p-4">
+          <span id="cd-days" class="block text-2xl sm:text-4xl font-extrabold text-amber-300">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Days</span>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4">
+          <span id="cd-hours" class="block text-2xl sm:text-4xl font-extrabold text-amber-300">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Hours</span>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4">
+          <span id="cd-mins" class="block text-2xl sm:text-4xl font-extrabold text-amber-300">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Minutes</span>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4">
+          <span id="cd-secs" class="block text-2xl sm:text-4xl font-extrabold text-amber-300">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">Seconds</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs (Our Quiz, Minigames, Would You Rather, Scrapbook) -->
+    <nav class="flex justify-center gap-3 mb-7 flex-wrap">
+      <button class="tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-rose-600 text-white shadow-lg shadow-rose-600/30" data-tab="quiz">
+        💌 Our Quiz
+      </button>
+      <button class="tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15" data-tab="games">
+        🎮 Minigames
+      </button>
+      <button class="tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15" data-tab="wyr">
+        🤔 Would You Rather
+      </button>
+      <button class="tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15" data-tab="scrapbook">
+        📸 Scrapbook
+      </button>
+      <button class="tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15" data-tab="jar">
+        🫙 Love Jar
+      </button>
+    </nav>
+
+    <!-- ===== TAB 1: OUR QUIZ ===== -->
+    <section id="panel-quiz" class="panel glass-card rounded-3xl p-6 sm:p-8">
+      <h2 class="text-2xl font-bold text-center mb-1">How Well Do You Know Us?</h2>
+      <p class="text-slate-300 text-center text-sm sm:text-base mb-6">
+        Test your memory on our favorite moments and inside jokes.
+      </p>
+      <div id="quiz-box" class="max-w-xl mx-auto"></div>
+    </section>
+
+    <!-- ===== TAB 2: MINIGAMES ===== -->
+    <section id="panel-games" class="panel hidden glass-card rounded-3xl p-6 sm:p-8">
+      <h2 class="text-2xl font-bold text-center mb-1">Christmas Arcade</h2>
+      <p class="text-slate-300 text-center text-sm sm:text-base mb-6">
+        Three little games to keep you smiling while we're apart.
+      </p>
+
+      <!-- Game Switcher Pills -->
+      <div class="flex flex-wrap justify-center gap-2 mb-6">
+        <button class="game-pill px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer bg-teal-600 text-white" data-game="catch">
+          🎁 Catch the Gifts
+        </button>
+        <button class="game-pill px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15" data-game="scramble">
+          🔤 Word Scramble
+        </button>
+        <button class="game-pill px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15" data-game="memory">
+          🃏 Memory Match
+        </button>
+      </div>
+
+      <!-- Game 1: Catch the Gifts -->
+      <div id="game-catch" class="game-area max-w-xl mx-auto text-center">
+        <div class="flex justify-around font-bold text-amber-300 mb-3 text-base sm:text-lg">
+          <span>Score: <span id="catch-score">0</span></span>
+          <span>Time: <span id="catch-time">15</span>s</span>
+        </div>
+        <div id="catch-arena" class="mb-4"></div>
+        <button id="catch-start" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-7 py-2.5 rounded-full transition cursor-pointer">
+          Start Game
+        </button>
+      </div>
+
+      <!-- Game 2: Word Scramble -->
+      <div id="game-scramble" class="game-area hidden max-w-xl mx-auto text-center">
+        <p class="text-slate-300 text-sm mb-2">
+          Hint: <span id="scramble-hint" class="text-white font-medium"></span>
+        </p>
+        <div id="scramble-display" class="text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-amber-300 my-4 break-words"></div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 my-4">
+          <input
+            type="text"
+            id="scramble-input"
+            placeholder="Type your guess..."
+            class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white placeholder-slate-400 text-center focus:outline-none focus:ring-2 focus:ring-amber-300 w-full sm:w-64"
+          />
+          <button id="scramble-check" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-6 py-2.5 rounded-full transition cursor-pointer w-full sm:w-auto">
+            Check
+          </button>
+        </div>
+        <p id="scramble-feedback" class="min-h-[1.5rem] font-semibold mb-3"></p>
+        <button id="scramble-next" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-5 py-2 rounded-full border border-white/20 transition cursor-pointer">
+          Next Word →
+        </button>
+      </div>
+
+      <!-- Game 3: Memory Match -->
+      <div id="game-memory" class="game-area hidden max-w-md mx-auto text-center">
+        <p class="text-amber-300 font-bold mb-3">
+          Moves: <span id="mem-moves">0</span>
+        </p>
+        <div id="memory-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-xs sm:max-w-sm mx-auto mb-5"></div>
+        <button id="mem-reset" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-7 py-2.5 rounded-full transition cursor-pointer">
+          New Game
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== TAB 3: WOULD YOU RATHER ===== -->
+    <section id="panel-wyr" class="panel hidden glass-card rounded-3xl p-6 sm:p-8">
+      <h2 class="text-2xl font-bold text-center mb-1">Would You Rather...</h2>
+      <p class="text-slate-300 text-center text-sm sm:text-base mb-6">
+        Pick your favorite Christmas vibe for us!
+      </p>
+      <div id="wyr-box" class="max-w-2xl mx-auto"></div>
+    </section>
+
+    <!-- ===== TAB 4: SCRAPBOOK (EMPTY DRAG-AND-DROP POLAROID GALLERY) ===== -->
+    <section id="panel-scrapbook" class="panel hidden glass-card rounded-3xl p-6 sm:p-8">
+      <h2 class="text-2xl font-bold text-center mb-1">Our Polaroid Scrapbook</h2>
+      <p class="text-slate-300 text-center text-sm sm:text-base mb-6">
+        Drag and drop your favorite photos below. Click any Polaroid to flip it over and edit the note on the back!
+      </p>
+
+      <!-- Drag-and-Drop Zone -->
+      <div id="scrapbook-dropzone" class="dropzone rounded-2xl p-8 sm:p-10 text-center cursor-pointer mb-6">
+        <input type="file" id="scrapbook-input" accept="image/*" multiple class="hidden" />
+        <div class="text-4xl mb-2">📷✨</div>
+        <p class="font-bold text-white text-base sm:text-lg mb-1">
+          Drag &amp; drop photos here, or click to upload
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+          Photos added here are saved in this browser only (<code class="text-amber-300">localStorage</code>). When you host on GitHub Pages, you can later add image files directly to your repo folder.
+        </p>
+      </div>
+
+      <!-- Scrapbook Toolbar (count + Clear button) -->
+      <div id="scrapbook-toolbar" class="hidden flex items-center justify-between gap-3 mb-5 px-1">
+        <span id="scrapbook-count" class="text-sm font-semibold text-amber-300">0 photos</span>
+        <button id="scrapbook-clear" class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition cursor-pointer">
+          Clear Scrapbook
+        </button>
+      </div>
+
+      <!-- Responsive Polaroid Grid -->
+      <div id="scrapbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+
+      <!-- Inline status message box (no alert/confirm) -->
+      <p id="scrapbook-status" class="text-center text-xs sm:text-sm text-amber-200 mt-4 min-h-[1.25rem]"></p>
+    </section>
+
+    <!-- ===== TAB 5: "REASONS WHY I LIKE YOU" JAR ===== -->
+    <section id="panel-jar" class="panel hidden glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="text-2xl font-bold mb-1">Reasons Why I Like You</h2>
+      <p class="text-slate-300 text-sm sm:text-base mb-6">
+        Tap the jar whenever you need a little reminder of how much you mean to me!
+      </p>
+
+      <!-- Clickable Jar -->
+      <button
+        id="jar-btn"
+        class="inline-flex flex-col items-center justify-center w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-amber-300/15 hover:bg-amber-300/25 border-2 border-amber-300/40 shadow-lg shadow-amber-500/10 transition cursor-pointer mb-6"
+        aria-label="Pull a note from the jar"
+      >
+        <span id="jar-emoji" class="text-6xl sm:text-7xl select-none">🫙</span>
+        <span class="text-xs font-semibold text-amber-200 mt-1">Tap to shake!</span>
+      </button>
+
+      <!-- Drawn Note Card -->
+      <div class="max-w-md mx-auto min-h-[110px] flex items-center justify-center">
+        <div
+          id="jar-note-card"
+          class="w-full rounded-2xl bg-[#fff9ee] text-slate-800 p-5 shadow-xl border border-amber-200 transition-all duration-300"
+        >
+          <p id="jar-note-text" class="text-base sm:text-lg font-semibold leading-relaxed">
+            Click the jar above to pull out a note 💌
+          </p>
+          <p id="jar-note-count" class="text-xs font-bold uppercase tracking-wider text-amber-700 mt-2"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="site-footer" class="text-center mt-10 text-slate-400 text-sm">
+      Made with ❤️ just for you.
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ===== EASY CUSTOMIZATION SECTION (EDIT EVERYTHING IN CONFIG BELOW!) =====
+    // =========================================================================
+    const CONFIG = {
+      // Names shown in the header and footer
+      herName: "My Love",
+      yourName: "Me",
+
+      // Countdown target date & time (Christmas 2026)
+      targetDate: "December 25, 2026 00:00:00",
+      countdownBadge: "First Christmas Together ✨",
+      heroSubtitle: "Even though we can't be together in person this Christmas, I built a little corner of the internet just for you.",
+
+      // Entrance Gatekeeper text
+      gate: {
+        initialEmoji: "🎄❤️",
+        initialTitle: "Hey beautiful, quick question...",
+        initialText: "Do you love me?",
+        yesButtonText: "Yes! 💖",
+        noButtonText: "No",
+        // Escalating prompts when she clicks "No"
+        noStages: [
+          { emoji: "🥺", title: "Wait a second...", text: "Are you really sure??", yesScale: 1.15 },
+          { emoji: "😭", title: "No way...", text: "Really, REALLY sure?! Think about it!", yesScale: 1.3 },
+          { emoji: "🎁", title: "I made you a whole website!", text: "Please click Yes so you can see it!", yesScale: 1.45 },
+          { emoji: "❤️", title: "Okay last try...", text: "You know you love me! Click Yes!", yesScale: 1.6 }
+        ],
+        // Joyful celebration screen when she clicks "Yes"
+        celebrationEmoji: "🥳🎉❤️",
+        celebrationTitle: "YAYYYYY!!",
+        celebrationText: "I knew you loved me! I love you so much too. Welcome to your Christmas surprise!",
+        enterButtonText: "Open My Surprise ✨",
+        autoEnterDelayMs: 3500
+      },
+
+      // Quiz questions: correctIndex is 0 for 1st choice, 1 for 2nd, 2 for 3rd, 3 for 4th
+      quizQuestions: [
+        {
+          question: "Where did we first start talking?",
+          options: ["At school", "Over text / DMs", "Through friends", "At a party"],
+          correctIndex: 1,
+          rightMsg: "Yesss! Best day ever. ❤️",
+          wrongMsg: "Close! Try remembering our very first messages 😉"
+        },
+        {
+          question: "What's my favorite thing about you?",
+          options: ["Your smile", "Your laugh", "How sweet you are", "Literally everything"],
+          correctIndex: 3,
+          rightMsg: "Obviously the only right answer! ❤️",
+          wrongMsg: "Nope! The answer is definitely literally everything!"
+        },
+        {
+          question: "What's the #1 thing we should do when we finally see each other?",
+          options: ["Huge hug first", "Watch Christmas movies", "Take tons of photos", "All of the above"],
+          correctIndex: 3,
+          rightMsg: "Can't wait for all of it! 🥰",
+          wrongMsg: "Why pick just one when we can do all of the above?"
+        }
+      ],
+
+      // Word Scramble game: add your own inside jokes, nicknames, or favorite things!
+      scrambleWords: [
+        { word: "CHRISTMAS", hint: "Our first one together!" },
+        { word: "MISTLETOE", hint: "What we need to stand under" },
+        { word: "CUDDLES", hint: "What I owe you when I see you" },
+        { word: "FOREVER", hint: "How long I want to keep you around" }
+      ],
+
+      // Memory Match game emojis (8 pairs = 16 cards)
+      memoryIcons: ["🎄", "🎅", "🎁", "❤️", "❄️", "🧸", "⭐", "🍪"],
+
+      // Would You Rather prompts: edit optionA, optionB, and optional reactionA / reactionB messages!
+      wouldYouRather: [
+        {
+          optionA: "Spend Christmas Day snowed in watching holiday movies with hot cocoa ☕",
+          optionB: "Walk through a giant neighborhood light display with warm snacks ✨",
+          reactionA: "Cozy movie marathon it is! I'll bring the blankets.",
+          reactionB: "Walking under the lights with you sounds so sweet!"
+        },
+        {
+          optionA: "Wear matching Christmas pajamas on a video call 🎄",
+          optionB: "Open a surprise gift box together when we next meet up 🎁",
+          reactionA: "Screenshot-worthy moment locked in! 📸",
+          reactionB: "Saving the big reveal for in person—I love it!"
+        },
+        {
+          optionA: "Have an indoor snowball fight with plushies and socks 🧦",
+          optionB: "Build a giant blanket fort and play games all afternoon 🏰",
+          reactionA: "No mercy! Get ready to dodge pillows.",
+          reactionB: "VIP access to the coziest blanket fort ever."
+        },
+        {
+          optionA: "Hear me sing a terrible Christmas song out loud on call 🎤",
+          optionB: "Let you pick my entire outfit for our next hangout 👕",
+          reactionA: "Warming up my vocal cords right now... sorry in advance! 😂",
+          reactionB: "I trust your fashion sense 100%!"
+        }
+      ],
+
+      // "Reasons Why I Like You" Jar notes: add as many as you want!
+      jarNotes: [
+        "Your smile literally makes my whole day better instantly.",
+        "How easy it is to talk to you for hours about random stuff.",
+        "Your laugh is easily my favorite sound.",
+        "Even when we're miles apart, you still feel like my favorite person to be around.",
+        "You're the sweetest gift I got this Christmas.",
+        "How cute you are when you get excited about things you love.",
+        "Every inside joke we have makes me grin like an idiot."
+      ]
+    };
+
+    // =========================================================================
+    // ===== APPLY CONFIG TEXT TO PAGE =========================================
+    // =========================================================================
+    document.getElementById("hero-badge").textContent = CONFIG.countdownBadge;
+    document.getElementById("hero-title").textContent = `Merry Christmas, ${CONFIG.herName}`;
+    document.getElementById("hero-subtitle").textContent = CONFIG.heroSubtitle;
+    document.getElementById("site-footer").textContent = `Made with ❤️ by ${CONFIG.yourName}, just for ${CONFIG.herName}.`;
+
+    document.getElementById("gate-emoji").textContent = CONFIG.gate.initialEmoji;
+    document.getElementById("gate-title").textContent = CONFIG.gate.initialTitle;
+    document.getElementById("gate-text").textContent = CONFIG.gate.initialText;
+    document.getElementById("gate-yes").textContent = CONFIG.gate.yesButtonText;
+    document.getElementById("gate-no").textContent = CONFIG.gate.noButtonText;
+
+    // =========================================================================
+    // ===== TWINKLING FAIRY LIGHTS ============================================
+    // =========================================================================
+    const lightsEl = document.getElementById("lights");
+    for (let i = 0; i < 22; i++) {
+      const bulb = document.createElement("div");
+      bulb.className = "bulb";
+      lightsEl.appendChild(bulb);
+    }
+
+    // =========================================================================
+    // ===== FALLING SNOW CANVAS ===============================================
+    // =========================================================================
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 70; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 1,
+        s: Math.random() * 1.1 + 0.35,
+        d: Math.random() * 0.5 - 0.25
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      flakes.forEach((f) => {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      });
+      ctx.fill();
+
+      flakes.forEach((f) => {
+        f.y += f.s;
+        f.x += f.d;
+        if (f.y > canvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+
+    // Start snow animation on window load
+    window.onload = function () {
+      drawSnow();
+    };
+
+    // =========================================================================
+    // ===== CONFETTI HELPER ===================================================
+    // =========================================================================
+    function launchConfetti() {
+      const colors = ["#ff4d6d", "#f4d35e", "#2a9d8f", "#56cfe1", "#ffffff"];
+      for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 2 + 2.2) + "s";
+        piece.style.opacity = (Math.random() * 0.6 + 0.4).toString();
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    // =========================================================================
+    // ===== 1. GATEKEEPER LOGIC ===============================================
+    // =========================================================================
+    const gateOverlay = document.getElementById("gate-overlay");
+    const gateEmoji = document.getElementById("gate-emoji");
+    const gateTitle = document.getElementById("gate-title");
+    const gateText = document.getElementById("gate-text");
+    const gateYes = document.getElementById("gate-yes");
+    const gateNo = document.getElementById("gate-no");
+    const gateButtons = document.getElementById("gate-buttons");
+    const mainSite = document.getElementById("main-site");
+
+    let noCount = 0;
+
+    gateNo.addEventListener("click", () => {
+      const stages = CONFIG.gate.noStages;
+      const stage = stages[Math.min(noCount, stages.length - 1)];
+      gateEmoji.textContent = stage.emoji;
+      gateTitle.textContent = stage.title;
+      gateText.textContent = stage.text;
+      gateYes.style.transform = `scale(${stage.yesScale})`;
+      noCount++;
+    });
+
+    function enterSite() {
+      if (mainSite.classList.contains("visible")) return;
+      gateOverlay.classList.add("hidden");
+      mainSite.classList.add("visible");
+    }
+
+    gateYes.addEventListener("click", () => {
+      launchConfetti();
+      gateEmoji.textContent = CONFIG.gate.celebrationEmoji;
+      gateTitle.textContent = CONFIG.gate.celebrationTitle;
+      gateText.textContent = CONFIG.gate.celebrationText;
+      gateButtons.innerHTML = `
+        <button id="enter-site-btn" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-8 py-3 rounded-full transition cursor-pointer shadow-lg">
+          ${CONFIG.gate.enterButtonText}
+        </button>
+      `;
+      document.getElementById("enter-site-btn").addEventListener("click", enterSite);
+      // Automatically transition into the main site after a short delay
+      setTimeout(enterSite, CONFIG.gate.autoEnterDelayMs);
+    });
+
+    // =========================================================================
+    // ===== 2. LIVE COUNTDOWN =================================================
+    // =========================================================================
+    function updateCountdown() {
+      const target = new Date(CONFIG.targetDate).getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // =========================================================================
+    // ===== NAVIGATION TABS ===================================================
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15";
+        });
+        btn.className = "tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-rose-600 text-white shadow-lg shadow-rose-600/30";
+
+        document.querySelectorAll(".panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.remove("hidden");
+      });
+    });
+
+    // =========================================================================
+    // ===== 3. CUSTOM QUIZ ====================================================
+    // =========================================================================
+    let qIndex = 0;
+    let qScore = 0;
+    const quizBox = document.getElementById("quiz-box");
+
+    function renderQuiz() {
+      if (qIndex >= CONFIG.quizQuestions.length) {
+        quizBox.innerHTML = `
+          <div class="text-center py-4">
+            <div class="text-5xl mb-3">🏆</div>
+            <h3 class="text-2xl font-bold mb-1">You scored ${qScore} / ${CONFIG.quizQuestions.length}!</h3>
+            <p class="text-slate-300 mb-6">You know us so well ❤️</p>
+            <button id="quiz-restart" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-7 py-2.5 rounded-full transition cursor-pointer">
+              Play Again
+            </button>
+          </div>
+        `;
+        document.getElementById("quiz-restart").addEventListener("click", () => {
+          qIndex = 0;
+          qScore = 0;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = CONFIG.quizQuestions[qIndex];
+      quizBox.innerHTML = `
+        <div class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider mb-2">
+          Question ${qIndex + 1} of ${CONFIG.quizQuestions.length}
+        </div>
+        <div class="text-lg sm:text-xl font-bold mb-5">${q.question}</div>
+        <div class="grid gap-3">
+          ${q.options
+            .map(
+              (opt, idx) => `
+              <button
+                class="quiz-option w-full text-left px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-medium transition cursor-pointer"
+                data-idx="${idx}"
+              >
+                ${opt}
+              </button>`
+            )
+            .join("")}
+        </div>
+        <div id="quiz-feedback" class="text-center font-semibold mt-5 min-h-[1.5rem]"></div>
+        <div id="quiz-actions" class="text-center mt-4"></div>
+      `;
+
+      const buttons = quizBox.querySelectorAll(".quiz-option");
+      const feedback = document.getElementById("quiz-feedback");
+      const actions = document.getElementById("quiz-actions");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.idx);
+          buttons.forEach((b) => {
+            b.disabled = true;
+            b.classList.remove("hover:bg-white/20", "cursor-pointer");
+          });
+
+          if (picked === q.correctIndex) {
+            btn.classList.remove("bg-white/10", "border-white/15");
+            btn.classList.add("bg-teal-500/35", "border-teal-400");
+            feedback.textContent = q.rightMsg;
+            feedback.style.color = "#80ed99";
+            qScore++;
+          } else {
+            btn.classList.remove("bg-white/10", "border-white/15");
+            btn.classList.add("bg-rose-500/35", "border-rose-400");
+            buttons[q.correctIndex].classList.remove("bg-white/10", "border-white/15");
+            buttons[q.correctIndex].classList.add("bg-teal-500/35", "border-teal-400");
+            feedback.textContent = q.wrongMsg;
+            feedback.style.color = "#ffadad";
+          }
+
+          actions.innerHTML = `
+            <button id="quiz-next" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-7 py-2.5 rounded-full transition cursor-pointer">
+              ${qIndex + 1 < CONFIG.quizQuestions.length ? "Next Question →" : "See Results"}
+            </button>
+          `;
+          document.getElementById("quiz-next").addEventListener("click", () => {
+            qIndex++;
+            renderQuiz();
+          });
+        });
+      });
+    }
+    renderQuiz();
+
+    // =========================================================================
+    // ===== 4. MINIGAMES SWITCHER =============================================
+    // =========================================================================
+    document.querySelectorAll(".game-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".game-pill").forEach((p) => {
+          p.className = "game-pill px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15";
+        });
+        pill.className = "game-pill px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer bg-teal-600 text-white";
+
+        document.querySelectorAll(".game-area").forEach((a) => a.classList.add("hidden"));
+        document.getElementById(`game-${pill.dataset.game}`).classList.remove("hidden");
+      });
+    });
+
+    // ----- Game 1: Catch the Gifts (15s Arcade) -----
+    const arena = document.getElementById("catch-arena");
+    const catchScoreEl = document.getElementById("catch-score");
+    const catchTimeEl = document.getElementById("catch-time");
+    const catchStartBtn = document.getElementById("catch-start");
+    let catchScore = 0;
+    let catchTime = 15;
+    let catchTimer = null;
+    let spawnTimer = null;
+
+    function spawnGift() {
+      const icons = ["🎁", "🎄", "💖", "❄️", "🧸"];
+      const el = document.createElement("div");
+      el.className = "falling-gift";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      const maxX = Math.max(arena.clientWidth - 44, 10);
+      el.style.left = Math.random() * maxX + "px";
+      el.style.top = "-40px";
+      arena.appendChild(el);
+
+      let y = -40;
+      const speed = Math.random() * 2 + 2.3;
+      const fall = setInterval(() => {
+        y += speed;
+        el.style.top = y + "px";
+        if (y > arena.clientHeight) {
+          clearInterval(fall);
+          el.remove();
+        }
+      }, 20);
+
+      el.addEventListener("click", () => {
+        catchScore++;
+        catchScoreEl.textContent = catchScore;
+        clearInterval(fall);
+        el.remove();
+      });
+    }
+
+    catchStartBtn.addEventListener("click", () => {
+      clearInterval(catchTimer);
+      clearInterval(spawnTimer);
+      arena.innerHTML = "";
+      catchScore = 0;
+      catchTime = 15;
+      catchScoreEl.textContent = catchScore;
+      catchTimeEl.textContent = catchTime;
+      catchStartBtn.disabled = true;
+      catchStartBtn.classList.add("opacity-60");
+
+      spawnTimer = setInterval(spawnGift, 550);
+      catchTimer = setInterval(() => {
+        catchTime--;
+        catchTimeEl.textContent = catchTime;
+        if (catchTime <= 0) {
+          clearInterval(catchTimer);
+          clearInterval(spawnTimer);
+          catchStartBtn.disabled = false;
+          catchStartBtn.classList.remove("opacity-60");
+          catchStartBtn.textContent = "Play Again";
+          arena.innerHTML = `<div class="flex items-center justify-center h-full px-4 text-lg sm:text-xl font-bold text-amber-300">Time's up! You caught ${catchScore} gifts! 🎁</div>`;
+        }
+      }, 1000);
+    });
+
+    // ----- Game 2: Word Scramble -----
+    let sIdx = 0;
+    const scrambleDisplay = document.getElementById("scramble-display");
+    const scrambleHint = document.getElementById("scramble-hint");
+    const scrambleInput = document.getElementById("scramble-input");
+    const scrambleFeedback = document.getElementById("scramble-feedback");
+
+    function shuffleWord(word) {
+      const arr = word.split("");
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      const res = arr.join("");
+      return res === word && word.length > 1 ? shuffleWord(word) : res;
+    }
+
+    function loadScramble() {
+      const item = CONFIG.scrambleWords[sIdx];
+      scrambleDisplay.textContent = shuffleWord(item.word.toUpperCase());
+      scrambleHint.textContent = item.hint;
+      scrambleInput.value = "";
+      scrambleFeedback.textContent = "";
+    }
+
+    function checkScramble() {
+      const guess = scrambleInput.value.trim().toUpperCase();
+      const answer = CONFIG.scrambleWords[sIdx].word.toUpperCase();
+      if (!guess) return;
+      if (guess === answer) {
+        scrambleFeedback.textContent = "You got it! 🎉";
+        scrambleFeedback.style.color = "#80ed99";
+      } else {
+        scrambleFeedback.textContent = "Not quite—try again! 😉";
+        scrambleFeedback.style.color = "#ffadad";
+      }
+    }
+
+    document.getElementById("scramble-check").addEventListener("click", checkScramble);
+    scrambleInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkScramble();
+    });
+    document.getElementById("scramble-next").addEventListener("click", () => {
+      sIdx = (sIdx + 1) % CONFIG.scrambleWords.length;
+      loadScramble();
+    });
+    loadScramble();
+
+    // ----- Game 3: Memory Match (4x4) -----
+    const memGrid = document.getElementById("memory-grid");
+    const memMovesEl = document.getElementById("mem-moves");
+    let flipped = [];
+    let matched = 0;
+    let moves = 0;
+    let lockBoard = false;
+
+    function initMemory() {
+      memGrid.innerHTML = "";
+      flipped = [];
+      matched = 0;
+      moves = 0;
+      lockBoard = false;
+      memMovesEl.textContent = moves;
+
+      const deck = [...CONFIG.memoryIcons, ...CONFIG.memoryIcons].sort(() => Math.random() - 0.5);
+      deck.forEach((icon) => {
+        const card = document.createElement("div");
+        card.className = "mem-card";
+        card.dataset.icon = icon;
+        card.textContent = "❓";
+        card.addEventListener("click", () => {
+          if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+          card.classList.add("flipped");
+          card.textContent = icon;
+          flipped.push(card);
+
+          if (flipped.length === 2) {
+            moves++;
+            memMovesEl.textContent = moves;
+            const [a, b] = flipped;
+            if (a.dataset.icon === b.dataset.icon) {
+              a.classList.add("matched");
+              b.classList.add("matched");
+              flipped = [];
+              matched += 2;
+              if (matched === deck.length) {
+                setTimeout(() => launchConfetti(), 200);
+              }
+            } else {
+              lockBoard = true;
+              setTimeout(() => {
+                a.classList.remove("flipped");
+                b.classList.remove("flipped");
+                a.textContent = "❓";
+                b.textContent = "❓";
+                flipped = [];
+                lockBoard = false;
+              }, 700);
+            }
+          }
+        });
+        memGrid.appendChild(card);
+      });
+    }
+    document.getElementById("mem-reset").addEventListener("click", initMemory);
+    initMemory();
+
+    // =========================================================================
+    // ===== 5. WOULD YOU RATHER ===============================================
+    // =========================================================================
+    let wyrIndex = 0;
+    let wyrChoices = [];
+    const wyrBox = document.getElementById("wyr-box");
+
+    function renderWyr() {
+      if (wyrIndex >= CONFIG.wouldYouRather.length) {
+        const summaryHtml = wyrChoices
+          .map(
+            (item, idx) => `
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-left">
+                <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">
+                  Prompt ${idx + 1}
+                </div>
+                <div class="font-semibold text-white">${item.pickedText}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        wyrBox.innerHTML = `
+          <div class="text-center py-2">
+            <div class="text-5xl mb-3">🎄💖</div>
+            <h3 class="text-2xl font-bold mb-1">Your Christmas Picks!</h3>
+            <p class="text-slate-300 text-sm sm:text-base mb-5">
+              Screenshot this and send it to me so I can plan our hangout!
+            </p>
+            <div class="grid gap-3 mb-6">${summaryHtml}</div>
+            <button id="wyr-restart" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-7 py-2.5 rounded-full transition cursor-pointer">
+              Play Again
+            </button>
+          </div>
+        `;
+        document.getElementById("wyr-restart").addEventListener("click", () => {
+          wyrIndex = 0;
+          wyrChoices = [];
+          renderWyr();
+        });
+        return;
+      }
+
+      const prompt = CONFIG.wouldYouRather[wyrIndex];
+      wyrBox.innerHTML = `
+        <div class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider text-center mb-4">
+          Prompt ${wyrIndex + 1} of ${CONFIG.wouldYouRather.length}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-3 sm:gap-4 items-stretch">
+          <button
+            class="wyr-choice p-6 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-base sm:text-lg font-semibold transition cursor-pointer flex items-center justify-center text-center min-h-[120px]"
+            data-choice="A"
+          >
+            ${prompt.optionA}
+          </button>
+          <div class="flex items-center justify-center">
+            <span class="bg-rose-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full shadow-md tracking-wider">
+              OR
+            </span>
+          </div>
+          <button
+            class="wyr-choice p-6 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-base sm:text-lg font-semibold transition cursor-pointer flex items-center justify-center text-center min-h-[120px]"
+            data-choice="B"
+          >
+            ${prompt.optionB}
+          </button>
+        </div>
+        <div id="wyr-feedback" class="text-center font-semibold text-amber-300 mt-5 min-h-[1.5rem]"></div>
+        <div id="wyr-actions" class="text-center mt-4"></div>
+      `;
+
+      const choiceBtns = wyrBox.querySelectorAll(".wyr-choice");
+      const feedback = document.getElementById("wyr-feedback");
+      const actions = document.getElementById("wyr-actions");
+
+      choiceBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.dataset.choice;
+          const pickedText = picked === "A" ? prompt.optionA : prompt.optionB;
+          const reaction =
+            picked === "A"
+              ? prompt.reactionA || "Great choice! ❤️"
+              : prompt.reactionB || "Love that pick! ❤️";
+
+          choiceBtns.forEach((b) => {
+            b.disabled = true;
+            b.classList.remove("hover:bg-white/20", "cursor-pointer");
+            if (b !== btn) {
+              b.classList.add("opacity-45");
+            }
+          });
+
+          btn.classList.remove("bg-white/10", "border-white/15");
+          btn.classList.add("bg-teal-500/35", "border-teal-400", "ring-2", "ring-teal-300/60");
+
+          wyrChoices.push({ picked, pickedText });
+          feedback.textContent = reaction;
+
+          actions.innerHTML = `
+            <button id="wyr-next" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-7 py-2.5 rounded-full transition cursor-pointer">
+              ${wyrIndex + 1 < CONFIG.wouldYouRather.length ? "Next Prompt →" : "See My Picks ✨"}
+            </button>
+          `;
+          document.getElementById("wyr-next").addEventListener("click", () => {
+            wyrIndex++;
+            renderWyr();
+          });
+        });
+      });
+    }
+    renderWyr();
+
+    // =========================================================================
+    // ===== 6. SCRAPBOOK (DRAG & DROP POLAROID GALLERY) =======================
+    // =========================================================================
+    const SCRAPBOOK_KEY = "christmas_scrapbook_polaroids_v1";
+    const dropzone = document.getElementById("scrapbook-dropzone");
+    const fileInput = document.getElementById("scrapbook-input");
+    const scrapbookGrid = document.getElementById("scrapbook-grid");
+    const scrapbookToolbar = document.getElementById("scrapbook-toolbar");
+    const scrapbookCount = document.getElementById("scrapbook-count");
+    const scrapbookClear = document.getElementById("scrapbook-clear");
+    const scrapbookStatus = document.getElementById("scrapbook-status");
+
+    let polaroids = [];
+    let statusTimer = null;
+
+    function showScrapbookStatus(msg) {
+      scrapbookStatus.textContent = msg;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        scrapbookStatus.textContent = "";
+      }, 3000);
+    }
+
+    function loadScrapbook() {
+      try {
+        const raw = localStorage.getItem(SCRAPBOOK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) polaroids = parsed;
+        }
+      } catch (e) {
+        polaroids = [];
+      }
+      renderScrapbook();
+    }
+
+    function saveScrapbook() {
+      try {
+        localStorage.setItem(SCRAPBOOK_KEY, JSON.stringify(polaroids));
+      } catch (e) {
+        showScrapbookStatus("Storage limit reached in browser—try smaller photos or fewer images.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderScrapbook() {
+      scrapbookGrid.innerHTML = "";
+      if (polaroids.length === 0) {
+        scrapbookToolbar.classList.add("hidden");
+        return;
+      }
+
+      scrapbookToolbar.classList.remove("hidden");
+      scrapbookCount.textContent = `${polaroids.length} ${polaroids.length === 1 ? "photo" : "photos"}`;
+
+      polaroids.forEach((p) => {
+        const scene = document.createElement("div");
+        scene.className = "polaroid-scene";
+        scene.innerHTML = `
+          <div class="polaroid-card">
+            <!-- FRONT FACE -->
+            <div class="polaroid-face">
+              <button
+                type="button"
+                class="polaroid-delete absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 hover:bg-rose-600 text-white text-sm font-bold flex items-center justify-center transition z-10 cursor-pointer"
+                title="Remove photo"
+              >×</button>
+              <div class="polaroid-photo">
+                <img src="${p.dataUrl}" alt="${escapeHtml(p.caption)}" />
+              </div>
+              <input
+                type="text"
+                class="polaroid-caption-input mt-2.5 text-center text-sm font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-amber-500 focus:bg-white rounded px-2 py-0.5 outline-none w-full"
+                value="${escapeHtml(p.caption)}"
+                placeholder="Write a caption..."
+              />
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="polaroid-face polaroid-back">
+              <button
+                type="button"
+                class="polaroid-delete absolute top-3 right-3 w-7 h-7 rounded-full bg-black/20 hover:bg-rose-600 hover:text-white text-slate-700 text-sm font-bold flex items-center justify-center transition cursor-pointer"
+                title="Remove photo"
+              >×</button>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 text-left w-full">Date</div>
+              <input
+                type="text"
+                class="polaroid-date-input w-full text-sm font-semibold text-slate-800 bg-white border border-amber-200 focus:border-amber-500 rounded-lg px-2.5 py-1.5 outline-none"
+                value="${escapeHtml(p.date)}"
+                placeholder="December 2026"
+              />
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 text-left w-full mt-1">Memory / Note</div>
+              <textarea
+                rows="4"
+                class="polaroid-note-input w-full text-sm text-slate-700 bg-white border border-amber-200 focus:border-amber-500 rounded-lg p-2.5 outline-none resize-none flex-1"
+                placeholder="Write the story behind this photo..."
+              >${escapeHtml(p.backNote)}</textarea>
+              <span class="text-[11px] text-slate-400 text-center">Click card border to flip back</span>
+            </div>
+          </div>
+        `;
+
+        // Flip card on click, except when interacting with inputs, textareas, or delete button
+        scene.addEventListener("click", (e) => {
+          if (e.target.closest("input, textarea, button")) return;
+          scene.classList.toggle("flipped");
+        });
+
+        // Inline edit: front caption
+        const captionInput = scene.querySelector(".polaroid-caption-input");
+        captionInput.addEventListener("input", (e) => {
+          p.caption = e.target.value;
+          saveScrapbook();
+        });
+
+        // Inline edit: back date
+        const dateInput = scene.querySelector(".polaroid-date-input");
+        dateInput.addEventListener("input", (e) => {
+          p.date = e.target.value;
+          saveScrapbook();
+        });
+
+        // Inline edit: back note
+        const noteInput = scene.querySelector(".polaroid-note-input");
+        noteInput.addEventListener("input", (e) => {
+          p.backNote = e.target.value;
+          saveScrapbook();
+        });
+
+        // Delete button (front & back)
+        scene.querySelectorAll(".polaroid-delete").forEach((delBtn) => {
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            polaroids = polaroids.filter((item) => item.id !== p.id);
+            saveScrapbook();
+            renderScrapbook();
+            showScrapbookStatus("Photo removed from scrapbook.");
+          });
+        });
+
+        scrapbookGrid.appendChild(scene);
+      });
+    }
+
+    function handleFiles(files) {
+      const imageFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
+      if (imageFiles.length === 0) {
+        showScrapbookStatus("Please drop image files (JPG, PNG, GIF, WebP, etc.).");
+        return;
+      }
+
+      imageFiles.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          polaroids.push({
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            dataUrl: ev.target.result,
+            caption: file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+            date: "December 2026",
+            backNote: ""
+          });
+          saveScrapbook();
+          renderScrapbook();
+          showScrapbookStatus(`Added ${imageFiles.length} ${imageFiles.length === 1 ? "photo" : "photos"}!`);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Click dropzone to open file picker
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files.length) handleFiles(e.target.files);
+      fileInput.value = "";
+    });
+
+    // Drag & drop visual highlight and drop handler
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove("dragover");
+      });
+    });
+    dropzone.addEventListener("drop", (e) => {
+      const dt = e.dataTransfer;
+      if (dt && dt.files && dt.files.length) {
+        handleFiles(dt.files);
+      }
+    });
+
+    // Clear Scrapbook button (no confirm() popup—inline clear)
+    scrapbookClear.addEventListener("click", () => {
+      polaroids = [];
+      saveScrapbook();
+      renderScrapbook();
+      showScrapbookStatus("Scrapbook cleared.");
+    });
+
+    loadScrapbook();
+
+    // =========================================================================
+    // ===== 7. "REASONS WHY I LIKE YOU" JAR ===================================
+    // =========================================================================
+    const jarBtn = document.getElementById("jar-btn");
+    const jarEmoji = document.getElementById("jar-emoji");
+    const jarNoteText = document.getElementById("jar-note-text");
+    const jarNoteCount = document.getElementById("jar-note-count");
+    let jarDeck = [];
+    let jarDrawn = 0;
+
+    function refillJarDeck() {
+      jarDeck = CONFIG.jarNotes.map((text, i) => ({ text, num: i + 1 }));
+      for (let i = jarDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [jarDeck[i], jarDeck[j]] = [jarDeck[j], jarDeck[i]];
+      }
+    }
+    refillJarDeck();
+
+    jarBtn.addEventListener("click", () => {
+      // Trigger shake animation
+      jarEmoji.classList.remove("jar-shake");
+      void jarEmoji.offsetWidth;
+      jarEmoji.classList.add("jar-shake");
+
+      if (jarDeck.length === 0) refillJarDeck();
+      const note = jarDeck.pop();
+      jarDrawn++;
+
+      jarNoteText.textContent = `"${note.text}"`;
+      jarNoteCount.textContent = `Reason #${note.num} • Drawn ${jarDrawn} time${jarDrawn === 1 ? "" : "s"}`;
+    });
+
+    // =========================================================================
+    // ===== 8. COZY CHRISTMAS CHIMES (TONE.JS) ================================
+    // =========================================================================
+    const musicToggle = document.getElementById("music-toggle");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    let musicPlaying = false;
+    let chimeSynth = null;
+    let chimeLoop = null;
+
+    // Gentle music-box version of "We Wish You a Merry Christmas" melody notes
+    const melody = [
+      "C5", "F5", "F5", "G5", "F5", "E5", "D5", "D5",
+      "D5", "G5", "G5", "A5", "G5", "F5", "E5", "C5",
+      "C5", "A5", "A5", "Bb5", "A5", "G5", "F5", "D5",
+      "C5", "C5", "D5", "G5", "E5", "F5", null, null
+    ];
+    let melodyStep = 0;
+
+    musicToggle.addEventListener("click", async () => {
+      if (typeof Tone === "undefined") return;
+
+      if (!musicPlaying) {
+        await Tone.start();
+        if (!chimeSynth) {
+          const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
+          chimeSynth = new Tone.Synth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.02, decay: 0.8, sustain: 0.1, release: 1.5 },
+            volume: -14
+          }).connect(reverb);
+        }
+        if (!chimeLoop) {
+          chimeLoop = new Tone.Loop((time) => {
+            const note = melody[melodyStep % melody.length];
+            if (note) {
+              chimeSynth.triggerAttackRelease(note, "8n", time);
+            }
+            melodyStep++;
+          }, "4n");
+        }
+        chimeLoop.start(0);
+        Tone.Transport.bpm.value = 116;
+        Tone.Transport.start();
+        musicPlaying = true;
+        musicIcon.textContent = "🔔";
+        musicLabel.textContent = "Music On";
+      } else {
+        Tone.Transport.pause();
+        musicPlaying = false;
+        musicIcon.textContent = "🔇";
+        musicLabel.textContent = "Music Off";
+      }
+    });
+  </script>
+</body>
+</html>
