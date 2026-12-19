@@ -232,19 +232,6 @@
       background: rgba(42, 157, 143, 0.32);
     }
 
-    /* Scrapbook Drag-and-Drop Zone */
-    .dropzone {
-      border: 2px dashed rgba(244, 211, 94, 0.45);
-      background: rgba(255, 255, 255, 0.05);
-      transition: all 0.25s ease;
-    }
-    .dropzone:hover,
-    .dropzone.dragover {
-      border-color: #f4d35e;
-      background: rgba(244, 211, 94, 0.12);
-      transform: scale(1.01);
-    }
-
     /* Polaroid 3D Flip Cards */
     .polaroid-scene {
       perspective: 1000px;
@@ -277,7 +264,7 @@
       -webkit-backface-visibility: hidden;
       background: #fdfbf7;
       color: #1f2937;
-      padding: 12px 12px 48px;
+      padding: 12px 12px 44px;
       border-radius: 8px;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
       display: flex;
@@ -297,10 +284,12 @@
     }
     .polaroid-back {
       transform: rotateY(180deg);
-      padding: 16px;
+      padding: 24px;
       background: #fff9ee;
       justify-content: center;
-      gap: 10px;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
     }
 
     /* Jar shake animation */
@@ -391,7 +380,7 @@
       </div>
     </header>
 
-    <!-- Navigation Tabs (Our Quiz, Minigames, Would You Rather, Scrapbook) -->
+    <!-- Navigation Tabs -->
     <nav class="flex justify-center gap-3 mb-7 flex-wrap">
       <button class="tab-btn px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition cursor-pointer bg-rose-600 text-white shadow-lg shadow-rose-600/30" data-tab="quiz">
         💌 Our Quiz
@@ -495,38 +484,15 @@
       <div id="wyr-box" class="max-w-2xl mx-auto"></div>
     </section>
 
-    <!-- ===== TAB 4: SCRAPBOOK (EMPTY DRAG-AND-DROP POLAROID GALLERY) ===== -->
+    <!-- ===== TAB 4: SCRAPBOOK (CLEAN POLAROID GALLERY) ===== -->
     <section id="panel-scrapbook" class="panel hidden glass-card rounded-3xl p-6 sm:p-8">
       <h2 class="text-2xl font-bold text-center mb-1">Our Polaroid Scrapbook</h2>
       <p class="text-slate-300 text-center text-sm sm:text-base mb-6">
-        Drag and drop your favorite photos below. Click any Polaroid to flip it over and edit the note on the back!
+        Tap any photo to flip it over for a reminder of how much I love you ❤️
       </p>
-
-      <!-- Drag-and-Drop Zone -->
-      <div id="scrapbook-dropzone" class="dropzone rounded-2xl p-8 sm:p-10 text-center cursor-pointer mb-6">
-        <input type="file" id="scrapbook-input" accept="image/*" multiple class="hidden" />
-        <div class="text-4xl mb-2">📷✨</div>
-        <p class="font-bold text-white text-base sm:text-lg mb-1">
-          Drag &amp; drop photos here, or click to upload
-        </p>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-          Photos added here are saved in this browser only (<code class="text-amber-300">localStorage</code>). When you host on GitHub Pages, you can later add image files directly to your repo folder.
-        </p>
-      </div>
-
-      <!-- Scrapbook Toolbar (count + Clear button) -->
-      <div id="scrapbook-toolbar" class="hidden flex items-center justify-between gap-3 mb-5 px-1">
-        <span id="scrapbook-count" class="text-sm font-semibold text-amber-300">0 photos</span>
-        <button id="scrapbook-clear" class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition cursor-pointer">
-          Clear Scrapbook
-        </button>
-      </div>
 
       <!-- Responsive Polaroid Grid -->
       <div id="scrapbook-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
-
-      <!-- Inline status message box (no alert/confirm) -->
-      <p id="scrapbook-status" class="text-center text-xs sm:text-sm text-amber-200 mt-4 min-h-[1.25rem]"></p>
     </section>
 
     <!-- ===== TAB 5: "REASONS WHY I LIKE YOU" JAR ===== -->
@@ -637,7 +603,7 @@
       // Memory Match game emojis (8 pairs = 16 cards)
       memoryIcons: ["🎄", "🎅", "🎁", "❤️", "❄️", "🧸", "⭐", "🍪"],
 
-      // Would You Rather prompts: edit optionA, optionB, and optional reactionA / reactionB messages!
+      // Would You Rather prompts
       wouldYouRather: [
         {
           optionA: "Spend Christmas Day snowed in watching holiday movies with hot cocoa ☕",
@@ -665,7 +631,7 @@
         }
       ],
 
-      // "Reasons Why I Like You" Jar notes: add as many as you want!
+      // "Reasons Why I Like You" Jar notes
       jarNotes: [
         "Your smile literally makes my whole day better instantly.",
         "How easy it is to talk to you for hours about random stuff.",
@@ -674,6 +640,30 @@
         "You're the sweetest gift I got this Christmas.",
         "How cute you are when you get excited about things you love.",
         "Every inside joke we have makes me grin like an idiot."
+      ],
+
+      // Scrapbook photos (exact uppercase .JPG filenames matching your GitHub repo!)
+      scrapbookPhotos: [
+        {
+          file: "ILYX0058[1].JPG",
+          backNote: "You are gorgeous. Nobody is perfect, and you're no exception, but your imperfections make you even more beautiful."
+        },
+        {
+          file: "IMG_0395.JPG",
+          backNote: "I hope you never forget I am always here for you no matter what, sugar buns."
+        },
+        {
+          file: "IMG_0398.JPG",
+          backNote: "I love you so unbelievably much."
+        },
+        {
+          file: "IMG_0791.JPG",
+          backNote: "I hope we grow old together."
+        },
+        {
+          file: "KVCB2126.JPG",
+          backNote: "You are one of the most important things in this world to me, baby."
+        }
       ]
     };
 
@@ -811,7 +801,6 @@
         </button>
       `;
       document.getElementById("enter-site-btn").addEventListener("click", enterSite);
-      // Automatically transition into the main site after a short delay
       setTimeout(enterSite, CONFIG.gate.autoEnterDelayMs);
     });
 
@@ -1250,48 +1239,9 @@
     renderWyr();
 
     // =========================================================================
-    // ===== 6. SCRAPBOOK (DRAG & DROP POLAROID GALLERY) =======================
+    // ===== 6. SCRAPBOOK (CLEAN POLAROID GALLERY) =============================
     // =========================================================================
-    const SCRAPBOOK_KEY = "christmas_scrapbook_polaroids_v1";
-    const dropzone = document.getElementById("scrapbook-dropzone");
-    const fileInput = document.getElementById("scrapbook-input");
     const scrapbookGrid = document.getElementById("scrapbook-grid");
-    const scrapbookToolbar = document.getElementById("scrapbook-toolbar");
-    const scrapbookCount = document.getElementById("scrapbook-count");
-    const scrapbookClear = document.getElementById("scrapbook-clear");
-    const scrapbookStatus = document.getElementById("scrapbook-status");
-
-    let polaroids = [];
-    let statusTimer = null;
-
-    function showScrapbookStatus(msg) {
-      scrapbookStatus.textContent = msg;
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => {
-        scrapbookStatus.textContent = "";
-      }, 3000);
-    }
-
-    function loadScrapbook() {
-      try {
-        const raw = localStorage.getItem(SCRAPBOOK_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) polaroids = parsed;
-        }
-      } catch (e) {
-        polaroids = [];
-      }
-      renderScrapbook();
-    }
-
-    function saveScrapbook() {
-      try {
-        localStorage.setItem(SCRAPBOOK_KEY, JSON.stringify(polaroids));
-      } catch (e) {
-        showScrapbookStatus("Storage limit reached in browser—try smaller photos or fewer images.");
-      }
-    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1303,167 +1253,42 @@
 
     function renderScrapbook() {
       scrapbookGrid.innerHTML = "";
-      if (polaroids.length === 0) {
-        scrapbookToolbar.classList.add("hidden");
-        return;
-      }
-
-      scrapbookToolbar.classList.remove("hidden");
-      scrapbookCount.textContent = `${polaroids.length} ${polaroids.length === 1 ? "photo" : "photos"}`;
-
-      polaroids.forEach((p) => {
+      (CONFIG.scrapbookPhotos || []).forEach((p) => {
         const scene = document.createElement("div");
         scene.className = "polaroid-scene";
         scene.innerHTML = `
           <div class="polaroid-card">
             <!-- FRONT FACE -->
             <div class="polaroid-face">
-              <button
-                type="button"
-                class="polaroid-delete absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 hover:bg-rose-600 text-white text-sm font-bold flex items-center justify-center transition z-10 cursor-pointer"
-                title="Remove photo"
-              >×</button>
               <div class="polaroid-photo">
-                <img src="${p.dataUrl}" alt="${escapeHtml(p.caption)}" />
+                <img
+                  src="${p.file}"
+                  alt="Our memory"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2b48/f4d35e?text=Photo';"
+                />
               </div>
-              <input
-                type="text"
-                class="polaroid-caption-input mt-2.5 text-center text-sm font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-amber-500 focus:bg-white rounded px-2 py-0.5 outline-none w-full"
-                value="${escapeHtml(p.caption)}"
-                placeholder="Write a caption..."
-              />
+              <p class="mt-3 text-center text-xs font-semibold text-slate-500">Tap to flip 💌</p>
             </div>
 
             <!-- BACK FACE -->
             <div class="polaroid-face polaroid-back">
-              <button
-                type="button"
-                class="polaroid-delete absolute top-3 right-3 w-7 h-7 rounded-full bg-black/20 hover:bg-rose-600 hover:text-white text-slate-700 text-sm font-bold flex items-center justify-center transition cursor-pointer"
-                title="Remove photo"
-              >×</button>
-              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 text-left w-full">Date</div>
-              <input
-                type="text"
-                class="polaroid-date-input w-full text-sm font-semibold text-slate-800 bg-white border border-amber-200 focus:border-amber-500 rounded-lg px-2.5 py-1.5 outline-none"
-                value="${escapeHtml(p.date)}"
-                placeholder="December 2026"
-              />
-              <div class="text-xs font-bold uppercase tracking-wider text-amber-700 text-left w-full mt-1">Memory / Note</div>
-              <textarea
-                rows="4"
-                class="polaroid-note-input w-full text-sm text-slate-700 bg-white border border-amber-200 focus:border-amber-500 rounded-lg p-2.5 outline-none resize-none flex-1"
-                placeholder="Write the story behind this photo..."
-              >${escapeHtml(p.backNote)}</textarea>
-              <span class="text-[11px] text-slate-400 text-center">Click card border to flip back</span>
+              <div class="text-2xl">❤️</div>
+              <p class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">
+                "${escapeHtml(p.backNote)}"
+              </p>
+              <span class="text-[11px] text-slate-400 mt-2">Tap to flip back</span>
             </div>
           </div>
         `;
 
-        // Flip card on click, except when interacting with inputs, textareas, or delete button
-        scene.addEventListener("click", (e) => {
-          if (e.target.closest("input, textarea, button")) return;
+        scene.addEventListener("click", () => {
           scene.classList.toggle("flipped");
-        });
-
-        // Inline edit: front caption
-        const captionInput = scene.querySelector(".polaroid-caption-input");
-        captionInput.addEventListener("input", (e) => {
-          p.caption = e.target.value;
-          saveScrapbook();
-        });
-
-        // Inline edit: back date
-        const dateInput = scene.querySelector(".polaroid-date-input");
-        dateInput.addEventListener("input", (e) => {
-          p.date = e.target.value;
-          saveScrapbook();
-        });
-
-        // Inline edit: back note
-        const noteInput = scene.querySelector(".polaroid-note-input");
-        noteInput.addEventListener("input", (e) => {
-          p.backNote = e.target.value;
-          saveScrapbook();
-        });
-
-        // Delete button (front & back)
-        scene.querySelectorAll(".polaroid-delete").forEach((delBtn) => {
-          delBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            polaroids = polaroids.filter((item) => item.id !== p.id);
-            saveScrapbook();
-            renderScrapbook();
-            showScrapbookStatus("Photo removed from scrapbook.");
-          });
         });
 
         scrapbookGrid.appendChild(scene);
       });
     }
-
-    function handleFiles(files) {
-      const imageFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
-      if (imageFiles.length === 0) {
-        showScrapbookStatus("Please drop image files (JPG, PNG, GIF, WebP, etc.).");
-        return;
-      }
-
-      imageFiles.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          polaroids.push({
-            id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-            dataUrl: ev.target.result,
-            caption: file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
-            date: "December 2026",
-            backNote: ""
-          });
-          saveScrapbook();
-          renderScrapbook();
-          showScrapbookStatus(`Added ${imageFiles.length} ${imageFiles.length === 1 ? "photo" : "photos"}!`);
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // Click dropzone to open file picker
-    dropzone.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", (e) => {
-      if (e.target.files.length) handleFiles(e.target.files);
-      fileInput.value = "";
-    });
-
-    // Drag & drop visual highlight and drop handler
-    ["dragenter", "dragover"].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropzone.classList.add("dragover");
-      });
-    });
-    ["dragleave", "drop"].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropzone.classList.remove("dragover");
-      });
-    });
-    dropzone.addEventListener("drop", (e) => {
-      const dt = e.dataTransfer;
-      if (dt && dt.files && dt.files.length) {
-        handleFiles(dt.files);
-      }
-    });
-
-    // Clear Scrapbook button (no confirm() popup—inline clear)
-    scrapbookClear.addEventListener("click", () => {
-      polaroids = [];
-      saveScrapbook();
-      renderScrapbook();
-      showScrapbookStatus("Scrapbook cleared.");
-    });
-
-    loadScrapbook();
+    renderScrapbook();
 
     // =========================================================================
     // ===== 7. "REASONS WHY I LIKE YOU" JAR ===================================
@@ -1485,7 +1310,6 @@
     refillJarDeck();
 
     jarBtn.addEventListener("click", () => {
-      // Trigger shake animation
       jarEmoji.classList.remove("jar-shake");
       void jarEmoji.offsetWidth;
       jarEmoji.classList.add("jar-shake");
@@ -1508,7 +1332,6 @@
     let chimeSynth = null;
     let chimeLoop = null;
 
-    // Gentle music-box version of "We Wish You a Merry Christmas" melody notes
     const melody = [
       "C5", "F5", "F5", "G5", "F5", "E5", "D5", "D5",
       "D5", "G5", "G5", "A5", "G5", "F5", "E5", "C5",
